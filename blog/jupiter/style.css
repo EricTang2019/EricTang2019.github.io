@@ -24,7 +24,7 @@
 * { box-sizing: border-box }
 html, body { margin: 0; color: var(--ink); background: white }
 body { font-size: 17.5px; line-height: 1.62; -webkit-font-smoothing: antialiased }
-main { width: min(var(--measure), 100% - var(--gap)*2); margin-inline: auto; padding: 60px 0 70px }
+main { width: min(var(--measure), 100% - var(--gap)*2); margin-inline: auto; padding: 8px 0 70px }
 h1,h2,h3,p,ol,figure,pre,blockquote { margin: 0 }
 h1,h2,h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.021em }
 h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 14px }
@@ -45,6 +45,7 @@ button:hover,select:hover { border-color: var(--blue); color: var(--blue) }
 .skip { position: absolute; top: 10px; left: 12px; transform: translateY(-200%); background: white }
 .skip:focus { transform: none }
 ::selection { background: #cee6fa }
+.home-link { display: inline-flex; align-items: center; gap: .35em; min-height: 44px; margin-bottom: 8px; font-size: .94rem; font-weight: 600 }
 .mast { text-align: center; margin-bottom: 39px }
 .mast p { margin-bottom: 0 }
 .mast h1 { font-size: clamp(27px, 4vw, 33px); font-weight: 600; line-height: 1.21; margin: 0 0 18px; letter-spacing: -.028em }
@@ -163,7 +164,7 @@ body:has(dialog[open]) { overflow: hidden }
 @media(min-width:811px) { .panel-nav { display:none } }
 @media(max-width: 630px) {
   body { font-size: 16.7px; line-height: 1.56 }
-  main { padding: 34px 0 42px }
+  main { padding: 0 0 42px }
   .mast { margin-bottom: 25px }
   .mast h1 { font-size:clamp(22px,5.8vw,27px); line-height:1.2; margin-bottom: 16px }
   .mast h1 span { display: inline }
@@ -231,7 +232,7 @@ body:has(dialog[open]) { overflow: hidden }
 @media print {
   :root { --measure:100%; --gap:0px }
   body { font-size:11pt; line-height:1.45 }
-  .mast nav a:not(.arxiv), .panel-nav, .switcher,.copy, .end, .citation-row a, dialog, .skip { display:none!important }
+  .mast nav a:not(.arxiv), .panel-nav, .switcher,.copy, .end, .citation-row a, dialog, .skip, .home-link { display:none!important }
   .mast .date, .mast nav { display:inline; font-size:10pt }
   .mast nav::before { content:"·"; margin:0 .3em }
   .mast nav a.arxiv::after { content:none }
