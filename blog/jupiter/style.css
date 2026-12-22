@@ -29,8 +29,10 @@ h1,h2,h3,p,ol,figure,pre,blockquote { margin: 0 }
 h1,h2,h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.021em }
 h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 14px }
 h3 { font-size: 1.23rem; margin: 30px 0 10px; font-weight: 600 }
+section h2, section h3 { font-weight: 700 }
 h2 + h3 { margin-top: 20px }
 strong, b { font-weight: 600 }
+p strong { font-weight: 660 }
 section,footer { margin-top: 52px }
 p { margin: 0 0 15px; text-wrap: pretty }
 a, summary { color: var(--blue); text-decoration: none; text-underline-offset: .18em }
@@ -74,7 +76,7 @@ figcaption strong { color: var(--ink) }
 .questions { margin-top: 24px; padding: 17px 21px 18px; border-left: 3px solid #32333a; border-radius: 0 6px 6px 0; background: var(--soft) }
 .questions p { display: grid; grid-template-columns: max-content auto; gap: 13px; line-height: 1.48; font-weight: 450; margin: 0 }
 .questions p + p { margin-top: 13px }
-.questions strong { white-space: nowrap; font-weight: 600 }
+.questions strong { white-space: nowrap }
 .intro > p:first-child strong { white-space: nowrap }
 .scores tbody th { text-wrap: balance }
 .questions a { font-weight: 600; color: var(--warm) }
