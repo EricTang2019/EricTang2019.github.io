@@ -84,26 +84,29 @@ figcaption strong { color: var(--ink) }
 .questions p + p a { color: var(--blue) }
 .paired { display: grid; grid-template-columns: 53% 1fr; align-items: center; gap: 30px }
 .paired figcaption { font-size: 1rem }
-.example { margin: 24px 0 0; background:#faf7f3; border:1px solid #e6dcd1; border-radius:5px; overflow:hidden; font-size:1.03rem; line-height:1.42 }
+.example { margin: 24px 0 19px; background:#faf7f3; border:1px solid #e6dcd1; border-radius:5px; overflow:hidden; font-size:1.03rem; line-height:1.42 }
 .example p { margin: 0 }
-.problem, .teacher { padding:13px 20px }
+.problem, .teacher, .solution summary { padding:13px 20px }
 .problem { background:#fffcf9; border-bottom:1px solid #e6dcd1 }
 .problem strong { margin-right:.5em }
-.problem p + p { margin-top:6px }
 .pi-distill { white-space:nowrap }
 .katex { font-size:1.08em }
 .pi-distill .katex { font-size:1.18em }
 .equation { display:inline-block; white-space:nowrap; margin-left:.25em; vertical-align:middle }
 .equation .katex { font-size:1.08em }
 .speaker { display:flex; align-items:baseline; justify-content:space-between; gap:.4em; flex-wrap:wrap }
-.speaker span { color:var(--gray); font-size:.9em; white-space:nowrap }
+.speaker span, .teacher-input { color:var(--gray); font-size:.9em }
+.speaker span { white-space:nowrap }
 .example blockquote { margin-top:7px; padding-left:14px; border-left:2px solid #b98866; font:1.12rem/1.39 Georgia,"Times New Roman",serif }
 .final-answer { white-space:nowrap }
 mark { color: #9e2b25; background: transparent }
 .final-answer .katex { font-size:.98em }
-.solution { margin:9px 0 19px; font-size:1rem }
-summary { width: fit-content; font-size: 1rem; font-weight: 600; cursor: pointer }
-details[open] summary { margin-bottom: 8px }
+.solution { border-top:1px solid #e6dcd1 }
+.solution summary { background:#fffcf9; font-size:1rem; font-weight:650; cursor:pointer; outline-offset:-4px }
+.solution[open] summary { border-bottom:1px solid #e6dcd1 }
+.solution blockquote { border-color:#43867f }
+.solution .katex { white-space:nowrap; font-size:1em }
+.solution mark { color:#10665e }
 .jupiter-name b { color: var(--warm) }
 .checks { margin: 14px 0 18px; padding-left: 1.45em }
 .checks li { padding-left: .22em; margin-bottom: .25em }
@@ -185,7 +188,8 @@ body:has(dialog[open]) { overflow: hidden }
   .paired { grid-template-columns:100%; gap:12px; margin:22px 0 18px }
   .plot { max-width: 362px; margin-inline:auto }
   .example { font-size:.965rem }
-  .problem, .teacher { padding:12px 14px }
+  .problem, .teacher, .solution summary { padding:12px 14px }
+  .solution summary { font-size:inherit }
   .speaker { gap:0 .35em }
   .example blockquote { font-size:1.03rem; padding-left: 11px }
   .reward > span { width: 29% }
@@ -267,11 +271,11 @@ body:has(dialog[open]) { overflow: hidden }
   #failure .paired { margin:16px 0 }
   #failure h3 { margin-top:18px }
   #failure p { margin-bottom:11px }
-  #failure .example, #failure .solution + p, #jupiter, #code ~ p { font-size:10.5pt; line-height:1.34 }
+  #failure .example, #failure .example + p, #jupiter, #code ~ p { font-size:10.5pt; line-height:1.34 }
   #failure .example { break-before:page; margin:0 0 12px }
   #failure .example p { margin-bottom:0 }
   .problem, .teacher { padding:10px 16px }
-  .solution { display:none }
+  .solution:not([open]), .solution summary { display:none }
   #failure .example blockquote { font-size:11pt; line-height:1.4 }
   #jupiter { margin-top:16px; break-inside:avoid }
   #jupiter h2, #jupiter p { margin-bottom:10px }
