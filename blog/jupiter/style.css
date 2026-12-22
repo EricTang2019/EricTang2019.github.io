@@ -29,10 +29,10 @@ h1,h2,h3,p,ol,figure,pre,blockquote { margin: 0 }
 h1,h2,h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.021em }
 h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 14px }
 h3 { font-size: 1.23rem; margin: 30px 0 10px; font-weight: 600 }
-section h2, section h3 { font-weight: 700 }
+section h2, section h3 { font-weight: 800 }
 h2 + h3 { margin-top: 20px }
-strong, b { font-weight: 600 }
-p strong { font-weight: 660 }
+strong, b { font-weight: 700 }
+p strong { font-weight: 760 }
 section,footer { margin-top: 52px }
 p { margin: 0 0 15px; text-wrap: pretty }
 a, summary { color: var(--blue); text-decoration: none; text-underline-offset: .18em }

@@ -28,10 +28,20 @@ redirect_from:
   </div>
 </section>
 
+<section class="section-grid home-news" id="news" aria-labelledby="news-title">
+  <div class="section-content">
+    <div class="section-heading">
+      <h2 id="news-title">News</h2>
+      <time datetime="2026-12-22">Dec 2026</time>
+    </div>
+    <p>Check out our new work on <a href="{{ '/blog/jupiter/' | relative_url }}">self-distillation for hard reasoning tasks</a>. We show how to train a good self-teacher for self-distillation and why on-policy self-distillation may not be necessary downstream.</p>
+  </div>
+</section>
+
 <section class="section-grid" id="research" aria-labelledby="research-title">
   <div class="section-content">
     <div class="section-heading">
-      <h2 id="research-title">Selected publications</h2>
+      <h2 id="research-title">Selected publications and preprints</h2>
     </div>
     <ol class="publication-list">
       {% assign selected_publications = site.data.publications | where: 'selected', true %}

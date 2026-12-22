@@ -48,6 +48,12 @@ h1 { font-family: var(--serif); font-size: clamp(46px, 5vw, 58px); line-height: 
 h2 { font: 30px/1.25 var(--serif); letter-spacing: -.9px; }
 .section-heading { margin-bottom: 4px; }
 .section-note { margin-top: 18px; color: var(--muted); font-size: 14px; }
+.home-news .section-heading { display: flex; align-items: baseline; justify-content: space-between; }
+.home-news time { color: var(--muted); font-size: 14px; }
+.home-news p { margin-top: 12px; font-size: 17px; line-height: 1.6; text-wrap: balance; }
+.home-news a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent); }
+.home-news a:hover { color: var(--accent); }
+#research-title { text-wrap: balance; }
 .publication-list { list-style: none; }
 .publication { padding-block: 12px; border-bottom: 1px solid var(--line); }
 .publication:last-child { padding-bottom: 0; border-bottom: 0; }

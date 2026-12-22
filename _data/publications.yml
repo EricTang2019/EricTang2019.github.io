@@ -1,5 +1,12 @@
 # Publication details follow the canonical Overleaf CV.
 # NeurIPS 2026 for Persuasive Prediction was confirmed by Jingwu.
+- title: Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks
+  selected: true
+  authors: Jingwu Tang, Xingzhi Guo, Chen Henry Wu, Zhiwei Steven Wu, Fei Fang, Joo-Kyung Kim
+  venue: arXiv
+  year: 2026
+  url: https://arxiv.org/abs/2612.35406
+
 - title: Persuasive Prediction via Decision Calibration
   selected: true
   authors: Jingwu Tang*, Jiahao Zhang*, Fei Fang, Zhiwei Steven Wu
