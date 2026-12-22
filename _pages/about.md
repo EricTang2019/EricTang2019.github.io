@@ -55,7 +55,7 @@ redirect_from:
     <h2 id="background-title">Service</h2>
     <dl class="service-list">
       <dt>Workflow Co-Chair</dt>
-      <dd>AAMAS 2026</dd>
+      <dd>AAMAS 2027</dd>
       <dt>Program Committee</dt>
       <dd>NeurIPS 2024, 2025; ICML 2025, 2026; ICLR 2025, 2026; AAAI 2024</dd>
       <dt>Workshop Program Committee</dt>
