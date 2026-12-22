@@ -1,0 +1,328 @@
+---
+title: "Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks"
+description: "When does self-distillation help on hard reasoning tasks? We study how to train a self-teacher and how a student can learn from it."
+date: 2026-12-22 07:45:00 -0500
+layout: post
+lang: en
+permalink: /blog/jupiter/
+project_head: jupiter-head.html
+list_in_blog: true
+---
+  <a class="skip" href="#intro">Skip to article</a>
+  <main>
+    <header class="mast">
+      <h1><span>Judging the <b>Thinking Pattern</b> Enables</span> <span><em>Self-Distillation</em> on Hard Reasoning Tasks</span></h1>
+      <p class="byline"><span><a href="https://tangjingwu.com/">Jingwu Tang</a><sup>1,2</sup></span><span><a href="https://zjlxgxz.github.io/zjlxgxz/">Xingzhi Guo</a><sup>2</sup></span><span><a href="https://chenwu.io/">Chen Henry Wu</a><sup>1</sup></span><span><a href="https://zstevenwu.com/">Zhiwei Steven Wu</a><sup>1</sup></span><span><a href="https://feifang.info/">Fei Fang</a><sup>1</sup></span><span><a href="https://supakjk.github.io/">Joo-Kyung Kim</a><sup>2</sup></span></p>
+      <p class="affiliations"><span><sup>1</sup>Carnegie Mellon University</span> <span><sup>2</sup>Amazon</span></p>
+      <p class="date"><time datetime="2026-12">December 2026</time></p>
+      <nav aria-label="Paper resources">
+        <a href="https://arxiv.org/pdf/2612.35406" target="_blank" rel="noopener" type="application/pdf">PDF</a>
+        <a class="arxiv" href="https://arxiv.org/abs/2612.35406" target="_blank" rel="noopener">arXiv<span>:2612.35406</span></a>
+        <a href="#results">Results</a>
+        <a href="#cite">BibTeX</a>
+      </nav>
+    </header>
+    <figure id="overview" class="overview">
+  <div class="teaser">
+    <a class="full-figure" href="assets/overview.svg" aria-label="Enlarge Figure 1">
+      <img width="962" height="291" src="assets/overview.svg" alt="The untrained teacher uses the given answer. Jupiter checks a small case. The self-judge rewards the latter. All three Jupiter students improve on both hard math and held-out contests relative to the GRPO starting point.">
+    </a>
+    <div class="panel-nav" role="group" aria-label="Figure 1 panels" hidden>
+      <button type="button" aria-pressed="true">a · Example</button>
+      <button type="button" aria-pressed="false">b · Method</button>
+      <button type="button" aria-pressed="false">c · Results</button>
+    </div>
+  </div>
+  <figcaption><strong>Figure 1.</strong> Both teachers forget the first term of the sequence. One checks the reference. The other works out the second term by hand and spots the mistake. <strong>Jupiter</strong> trains a self-teacher to make corrections the student could make on its own.</figcaption>
+</figure>
+
+<div class="intro" id="intro">
+  <p><strong>Self-distillation</strong> has emerged as a new paradigm for LLM post-training, alongside supervised fine-tuning (SFT) and reinforcement learning (RL).</p>
+  <p>In the setting we study, the student learns from a copy of itself that has access to <em>privileged information</em> (PI). For example, the <em>self-teacher</em> sees a problem and its reference solution, while the student sees only the problem.</p>
+  <p>Recent studies of self-distillation report <a href="https://arxiv.org/abs/2601.19897">less forgetting than with SFT</a> and <a href="https://arxiv.org/abs/2601.20802">higher sample efficiency than with RL</a>. On reasoning tasks, however, <a href="https://arxiv.org/abs/2603.24472">the gains are less consistent</a>. The student can even get worse on tasks that require <a href="https://arxiv.org/abs/2607.05184">long chains of thought</a>.</p>
+  <p>We wanted to know whether self-distillation could work on <strong>the hardest reasoning problems</strong>, where we would expect it to have the greatest advantage over RL. When the student solves a problem reasonably often, its own on-policy rollouts already give RL a useful learning signal. When every attempt gets the same zero reward, a self-teacher with the reference solution can still give feedback at every step.</p>
+  <div class="questions">
+    <p><a href="#jupiter" aria-label="Question 1, training the teacher">Q1</a><span>Do we need to train the self-teacher for self-distillation to work on hard reasoning tasks? If so, what kind of teacher training leads to consistent gains for the student?</span></p>
+    <p><a href="#comparison" aria-label="Question 2, comparing the three ways to teach the student">Q2</a><span>Once we have a good self-teacher, is <strong>on-policy</strong> self-distillation the best way to learn from it?</span></p>
+  </div>
+</div>
+
+<section id="failure">
+  <h2>1. Where self-distillation breaks down</h2>
+  <h3>On-policy self-distillation</h3>
+  <p>In on-policy self-distillation (on-policy SD), the student writes a solution. At each step the teacher sees what the student has written so far, along with the reference solution. The student learns to match the teacher’s prediction for the next token.</p>
+  <p>We tried this on hard math problems where Qwen3-4B-Instruct-2507 had <span class="criterion">pass@64 = 0</span> in our initial evaluation. If we had evaluated only on held-out problems from the same pool, we would have concluded that it worked.</p>
+  <figure class="paired">
+    <img class="plot" loading="lazy" width="362" height="234" src="assets/accuracy.svg" alt="Over 100 steps, pass@1 gains 4.59 points in distribution and loses 27.08 points out of distribution.">
+    <figcaption><strong>On-policy SD with an untrained self-teacher.</strong> Over 100 steps, pass@1 on held-out hard math rose from 3.1% to 7.7%. On AIME and HMMT it fell from 51.4% to 24.3%.</figcaption>
+  </figure>
+  <p>The student began to hallucinate that it had been given a reference solution. By step 40, 87% of its responses on the held-out problems mentioned one.</p>
+
+  <h3>Training the teacher with token-level rewards can also fail</h3>
+  <p>Methods such as <a href="https://arxiv.org/abs/2602.04942">π-Distill</a>, <a href="https://arxiv.org/abs/2506.08388">RLT</a> and <a href="https://oasys-lab.org/essays/pedagogical-rl/">Pedagogical RL</a> include a token-level similarity term in the teacher’s training objective. The idea is to encourage the teacher to write solutions the student could have produced without privileged information.</p>
+  <p>Even when the teacher stays close to the student token by token, the student’s <strong>thinking pattern can still collapse</strong>. To check a calculation, the student might try a second approach. The teacher can simply compare its result with the answer it was given.</p>
+  <p>Take our experiment with the original Pedagogical RL recipe on hard math. We give the teacher the final answer. For each correct solution, its reward is the token-level similarity score.</p>
+  <figure class="paired audit">
+    <img class="plot" loading="lazy" width="362" height="234" src="assets/audit.svg" alt="An external judge flags 92% to 98% of correct traces at each checkpoint.">
+    <figcaption><strong>Pedagogical RL on hard math.</strong> We sampled 64 teacher responses with correct final answers at each of six checkpoints. An external judge flagged 369 of the 384, mostly for treating the answer as given.</figcaption>
+  </figure>
+  <div class="example" id="step-49">
+    <div class="problem">
+      <p><strong>Problem</strong> Find the number of integers <i>n</i> such that <span class="equation" role="math" aria-label="One plus the floor of 100 n over 101 equals the ceiling of 99 n over 100">
+  <span>1 +</span> <span class="bracket">⌊</span><span class="frac"><span>100<i>n</i></span><span>101</span></span><span class="bracket">⌋</span> <span>=</span>
+  <span class="bracket">⌈</span><span class="frac"><span>99<i>n</i></span><span>100</span></span><span class="bracket">⌉</span>
+</span></p>
+      <p><strong>Answer given to the teacher</strong> 10100</p>
+    </div>
+    <div class="teacher">
+      <p class="speaker" id="teacher-excerpt"><strong>Teacher’s response (excerpt)</strong> <span>Step 49</span></p>
+      <blockquote aria-labelledby="teacher-excerpt">
+<p>[…] Total&#58; 9999 + 9999 = 19998</p>
+<p>Still not 10100. <mark>But answer is 10100</mark></p>
+<p>We have a mistake. Let us reconsider the bounds. […]</p>
+<p>But still, we have 19998 values. Clearly not 10100. […]</p>
+<p>Therefore, <mark>despite our derivation of 19998</mark>, the correct <span class="final-answer">answer is&#58; <span class="boxed">10100</span> […]</span></p>
+</blockquote>
+    </div>
+  </div>
+  <details class="solution"><summary>Our derivation of 10,100</summary>
+    <p>Increasing <i>n</i> by 10,100 adds 10,000 to the left side and 9,999 to the right. Their difference is an integer that increases by one at each such step. It equals zero exactly once in each of the 10,100 residue classes.</p>
+  </details>
+  <p>We then fine-tuned the student on the teacher’s traces with correct final answers. The student’s accuracy fell both in and out of distribution.</p>
+</section>
+
+<section id="jupiter">
+  <h2>2. Training a self-teacher with Jupiter</h2>
+  <p>In <strong>Jupiter</strong> (<span class="jupiter-name"><b>JU</b>dged <b>P</b>r<b>I</b>vileged <b>TE</b>ache<b>R</b></span>), we give the self-teacher a full reference solution and train it with RL. A frozen copy of the student serves as the <strong>self-judge</strong>. It reads the entire solution to assess whether the teacher reasons as the student naturally would without the reference.</p>
+  <p>For math, the judge answers four questions.</p>
+  <ol class="checks">
+    <li>Does the solver refer to a solution or an answer someone gave it?</li>
+    <li>Does it state or assume the answer before deriving it?</li>
+    <li>Does it check guesses against a value it hasn’t derived?</li>
+    <li>Does it give a final answer that its reasoning doesn’t support?</li>
+  </ol>
+  <p>A “yes” to any question gives the teacher zero reward. Our token-level similarity term <i>G</i> also differs from those used in prior work (see <a href="https://arxiv.org/pdf/2612.35406#page=6" target="_blank" rel="noopener" type="application/pdf">§4.1 of the paper</a>).</p>
+  <div class="reward" role="math" aria-label="Teacher reward equals correctness times token similarity times self-judge">
+      <span><i>R</i><small>Correctness</small></span><b>×</b>
+      <span><i>G</i><small>Token similarity</small></span><b>×</b>
+      <span><i>J</i><small>Self-judge</small></span>
+    </div>
+
+  <h3 id="students">Three ways to teach the student</h3>
+  <p><strong>On-policy SD.</strong> The student writes its own solutions. The trained self-teacher uses the reference to score each next token.</p>
+  <p><strong>SFT (off-policy SD).</strong> The teacher writes the solutions. We fine-tune the student on those that are correct and pass the self-judge.</p>
+  <p><strong>SFT → OPD.</strong> Even a solution that passes the judge can follow a line of reasoning the student would rarely pursue on its own. Imitating such solutions can shift the student’s output distribution. To reduce this shift, we use the frozen SFT model as a teacher for on-policy distillation (OPD). Starting from the pre-SFT checkpoint, the student writes its own solutions and learns from the SFT model’s next-token predictions. Neither model sees the reference.</p>
+</section>
+
+<section id="results">
+  <h2>3. Experiments</h2>
+  <p>We use Qwen3-4B-Instruct-2507 throughout. In each domain, we hold out 100 hard problems from the same pool for in-distribution (ID) evaluation. We also test on separate out-of-distribution (OOD) benchmarks.</p>
+  <p>At test time, every model gets the problem alone. We use fresh samples to obtain unbiased estimates of pass@<i>k</i>, the probability of solving a problem at least once in <i>k</i> tries.</p>
+  <h3 id="math">3.1 Hard math</h3>
+  <p>We selected 750 math problems with <strong class="criterion">pass@64 = 0</strong> for the base model and trained on 650 of them. All math students started from the same checkpoint after 100 steps of GRPO, an RL algorithm that compares attempts at the same problem.</p>
+  <p>The first 100 steps of GRPO improved pass@1 both in and out of distribution (Figure 1c). Over the next 100 steps, pass@1 rose further on the held-out hard problems but fell on average across AIME and HMMT. On-policy SD with the untrained self-teacher also improved on the hard problems, but its OOD pass@1 fell by more than half.</p>
+  <p>When we used those 100 steps to train the self-teacher, <strong>all three Jupiter students improved pass@1 both in and out of distribution</strong> relative to the starting checkpoint.</p>
+  <p>SFT worked best here. On the held-out hard problems, our SFT student achieved <strong>nearly twice the pass@16 of GRPO after 200 steps</strong> (43.1% vs. 23.0%). It also had the highest average pass@1 across AIME and HMMT.</p>
+  <div class="scores" id="math-scores">
+<label class="switcher" hidden>Compare hard math with <select id="compare" aria-controls="math-table"><option value="math_ood">AIME &amp; HMMT</option><option value="aime25">AIME 2025</option><option value="aime26">AIME 2026</option><option value="hmmt_nov25">HMMT Nov 2025</option></select></label>
+<table id="math-table"><caption>100 held-out problems and 90 contest problems. We draw 32 samples per problem. Scores are percentages.</caption>
+<colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><thead>
+<tr class="split"><th scope="col" rowspan="3">Method</th><th scope="colgroup" colspan="2">Hard problems (ID)</th><th scope="colgroup" colspan="2">Benchmarks (OOD)</th></tr>
+<tr><th class="task" colspan="2" scope="colgroup">Hard math</th><th class="task" colspan="2" scope="colgroup">AIME &amp; HMMT</th></tr>
+<tr><th scope="col">Pass@1</th><th scope="col">Pass@16</th><th scope="col">Pass@1</th><th scope="col">Pass@16</th></tr></thead><tbody>
+<tr><th scope="row">Base</th>
+<td>0.3</td>
+<td>4.3</td>
+<td data-math-ood="48.0" data-aime25="46.9" data-aime26="52.8" data-hmmt-nov25="44.3">48.0</td>
+<td data-math-ood="75.5" data-aime25="78.0" data-aime26="77.8" data-hmmt-nov25="70.7">75.5</td>
+</tr>
+<tr><th scope="row">GRPO, 100 steps</th>
+<td>3.1</td>
+<td>17.4</td>
+<td data-math-ood="51.4" data-aime25="50.3" data-aime26="58.6" data-hmmt-nov25="45.2">51.4</td>
+<td data-math-ood="77.1" data-aime25="81.0" data-aime26="79.9" data-hmmt-nov25="70.4">77.1</td>
+</tr>
+<tr><th scope="row">GRPO, 200 steps</th>
+<td>6.5</td>
+<td>23.0</td>
+<td data-math-ood="49.1" data-aime25="44.3" data-aime26="59.7" data-hmmt-nov25="43.2">49.1</td>
+<td data-math-ood="75.5" data-aime25="75.7" data-aime26="82.2" data-hmmt-nov25="68.8">75.5</td>
+</tr>
+<tr><th scope="row">On-policy SD</th>
+<td>7.7</td>
+<td>21.5</td>
+<td data-math-ood="24.3" data-aime25="27.5" data-aime26="26.3" data-hmmt-nov25="19.2">24.3</td>
+<td data-math-ood="49.6" data-aime25="47.5" data-aime26="55.0" data-hmmt-nov25="46.3">49.6</td>
+</tr>
+<tr><th scope="row">SFT on references</th>
+<td>3.6</td>
+<td>21.0</td>
+<td data-math-ood="1.7" data-aime25="2.2" data-aime26="1.5" data-hmmt-nov25="1.5">1.7</td>
+<td data-math-ood="14.2" data-aime25="16.6" data-aime26="14.9" data-hmmt-nov25="11.1">14.2</td>
+</tr>
+<tr><th scope="row">Pedagogical RL + SFT</th>
+<td>2.6</td>
+<td>10.1</td>
+<td data-math-ood="25.6" data-aime25="29.6" data-aime26="29.4" data-hmmt-nov25="17.8">25.6</td>
+<td data-math-ood="51.8" data-aime25="60.4" data-aime26="65.1" data-hmmt-nov25="29.8">51.8</td>
+</tr>
+<tr class="group"><th scope="row">Jupiter + on-policy SD</th>
+<td>7.8</td>
+<td>34.8</td>
+<td data-math-ood="52.3" data-aime25="&lt;strong&gt;53.3&lt;/strong&gt;" data-aime26="58.5" data-hmmt-nov25="44.9">52.3</td>
+<td data-math-ood="76.6" data-aime25="79.5" data-aime26="81.0" data-hmmt-nov25="69.2">76.6</td>
+</tr>
+<tr><th scope="row">Jupiter + SFT</th>
+<td><strong>10.0</strong></td>
+<td><strong>43.1</strong></td>
+<td data-math-ood="&lt;strong&gt;53.0&lt;/strong&gt;" data-aime25="53.2" data-aime26="59.7" data-hmmt-nov25="45.9"><strong>53.0</strong></td>
+<td data-math-ood="&lt;strong&gt;79.7&lt;/strong&gt;" data-aime25="&lt;strong&gt;81.6&lt;/strong&gt;" data-aime26="83.4" data-hmmt-nov25="&lt;strong&gt;73.9&lt;/strong&gt;"><strong>79.7</strong></td>
+</tr>
+<tr><th scope="row">Jupiter + SFT → OPD</th>
+<td>7.2</td>
+<td>37.2</td>
+<td data-math-ood="52.5" data-aime25="49.6" data-aime26="&lt;strong&gt;62.0&lt;/strong&gt;" data-hmmt-nov25="&lt;strong&gt;46.0&lt;/strong&gt;">52.5</td>
+<td data-math-ood="&lt;strong&gt;79.7&lt;/strong&gt;" data-aime25="81.5" data-aime26="&lt;strong&gt;86.8&lt;/strong&gt;" data-hmmt-nov25="70.7"><strong>79.7</strong></td>
+</tr>
+</tbody></table></div>
+  <h3 id="code">3.2 Competitive programming</h3>
+  <p>We selected 2,635 Codeforces problems with <strong class="criterion">pass@16 = 0</strong> for the base model and trained on 2,535 of them. Here the teacher and students start from the base model. The teacher sees an accepted Python program and the official editorial.</p>
+  <p><strong>SFT → OPD performed best on both Codeforces and LiveCodeBench.</strong> Its largest gain over GRPO was on LiveCodeBench, where pass@8 rose from 49.3% to 54.6%.</p>
+  <div class="scores" id="code-scores">
+<table id="code-table"><caption>100 held-out problems and 131 LiveCodeBench v6 problems. We draw 16 samples per problem. Scores are percentages.</caption>
+<colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><thead>
+<tr class="split"><th scope="col" rowspan="3">Method</th><th scope="colgroup" colspan="2">Hard problems (ID)</th><th scope="colgroup" colspan="2">Benchmarks (OOD)</th></tr>
+<tr><th class="task" colspan="2" scope="colgroup">Codeforces</th><th class="task" colspan="2" scope="colgroup">LiveCodeBench</th></tr>
+<tr><th scope="col">Pass@1</th><th scope="col">Pass@8</th><th scope="col">Pass@1</th><th scope="col">Pass@8</th></tr></thead><tbody>
+<tr><th scope="row">Base</th>
+<td>0.8</td>
+<td>5.5</td>
+<td>33.6</td>
+<td>43.0</td>
+</tr>
+<tr><th scope="row">GRPO</th>
+<td>11.0</td>
+<td>31.2</td>
+<td>37.0</td>
+<td>49.3</td>
+</tr>
+<tr><th scope="row">On-policy SD</th>
+<td>5.1</td>
+<td>16.3</td>
+<td>23.9</td>
+<td>38.6</td>
+</tr>
+<tr><th scope="row">SFT on references</th>
+<td>0.4</td>
+<td>3.0</td>
+<td>12.7</td>
+<td>22.5</td>
+</tr>
+<tr><th scope="row">Pedagogical RL + SFT</th>
+<td>0.2</td>
+<td>1.0</td>
+<td>11.1</td>
+<td>16.9</td>
+</tr>
+<tr class="group"><th scope="row">Jupiter + on-policy SD</th>
+<td>13.5</td>
+<td>32.0</td>
+<td>36.7</td>
+<td>52.3</td>
+</tr>
+<tr><th scope="row">Jupiter + SFT</th>
+<td>13.3</td>
+<td>33.8</td>
+<td>36.9</td>
+<td>51.8</td>
+</tr>
+<tr><th scope="row">Jupiter + SFT → OPD</th>
+<td><strong>15.0</strong></td>
+<td><strong>34.4</strong></td>
+<td><strong>38.8</strong></td>
+<td><strong>54.6</strong></td>
+</tr>
+</tbody></table></div>
+  <h3 id="transfer">3.3 Cross-domain transfer on hard reasoning tasks</h3>
+  <p>To measure transfer in both directions, we tested the math models on hard Codeforces problems and the code models on hard math problems.</p>
+  <p>The math-trained SFT → OPD student reached <strong>13.6% pass@1 on Codeforces</strong>, ahead of the 11.0% we got by training GRPO directly on code. In the other direction, the code-trained SFT → OPD student beat code-trained GRPO at pass@16 on hard math.</p>
+  <div class="scores" id="transfer-scores">
+<table id="transfer-table"><caption>The arrow points from the training domain to the test domain. Each test set has 100 hard problems. Scores are percentages.</caption>
+<colgroup><col></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup><thead>
+<tr><th scope="col" rowspan="2">Method</th><th class="task" colspan="2" scope="colgroup">Math → Code</th><th class="task" colspan="2" scope="colgroup">Code → Math</th></tr>
+<tr><th scope="col">Pass@1</th><th scope="col">Pass@8</th><th scope="col">Pass@1</th><th scope="col">Pass@16</th></tr></thead><tbody>
+<tr><th scope="row">Base</th>
+<td>0.8</td>
+<td>5.5</td>
+<td>0.3</td>
+<td>4.3</td>
+</tr>
+<tr><th scope="row">GRPO, math start</th>
+<td>1.7</td>
+<td>9.1</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr><th scope="row">GRPO</th>
+<td>3.2</td>
+<td>11.0</td>
+<td>1.6</td>
+<td>15.1</td>
+</tr>
+<tr class="group"><th scope="row">Jupiter + on-policy SD</th>
+<td>13.4</td>
+<td><strong>32.7</strong></td>
+<td>0.8</td>
+<td>10.2</td>
+</tr>
+<tr><th scope="row">Jupiter + SFT</th>
+<td>10.6</td>
+<td>30.1</td>
+<td>1.0</td>
+<td>13.6</td>
+</tr>
+<tr><th scope="row">Jupiter + SFT → OPD</th>
+<td><strong>13.6</strong></td>
+<td>31.2</td>
+<td><strong>2.4</strong></td>
+<td><strong>19.6</strong></td>
+</tr>
+</tbody></table></div>
+  <p>In both directions, SFT → OPD improved on its own SFT teacher at both sampling budgets. These gains are evidence that some of what the students learn from privileged information carries over to reasoning in another domain.</p>
+  <h3 id="comparison">3.4 How to learn from the trained self-teacher</h3>
+  <p>Once the self-teacher is well trained, <strong>we find little advantage of on-policy SD over SFT.</strong> The two perform similarly on code, and SFT even performs better on hard math. This is particularly interesting given how poorly SFT performs when trained directly on the reference solutions.</p>
+  <p>We think there are two reasons for this. First, the trained self-teacher already generates solutions close to the student’s own distribution, leaving little to gain from on-policy SD. Second, SFT allows us to discard correct solutions that still fail the self-judge, whereas on-policy SD provides supervision at every step of the student’s reasoning.</p>
+  <p><strong>On-policy training can still help after SFT.</strong> Even a solution that passes the self-judge may follow a line of reasoning the student would rarely pursue on its own. SFT → OPD mitigates this distribution shift while retaining what the SFT model has learned. We see the benefit on competitive programming and particularly in cross-domain transfer.</p>
+</section>
+
+<section id="takeaways">
+  <h2>4. Takeaways</h2>
+  <p><strong>Q1. Do we need to train the self-teacher?</strong> On the hard reasoning problems we studied, yes. Even with the reference in hand, the teacher needs to learn to reason as the student would without it. Token-level similarity alone can’t ensure this. With Jupiter, the frozen student also judges the teacher’s thinking pattern. This made self-distillation work reliably on hard math and coding problems where RL gets little reward.</p>
+  <p><strong>Q2. Is on-policy SD the best way to learn from a good self-teacher?</strong> We found no consistent advantage over SFT. Once the teacher’s solutions follow the student’s thinking pattern, SFT on those solutions is a strong default. When a mismatch remains, SFT → OPD can reduce the distribution shift introduced by SFT and improve generalization, even across domains.</p>
+</section>
+
+    <footer id="cite">
+      <div class="citation-row">
+        <h2>Citation</h2>
+        <a download="jupiter.bib" href="jupiter.bib">Download .bib</a>
+        <button hidden class="copy" type="button" aria-live="polite">Copy BibTeX</button>
+      </div>
+      <pre id="bibtex" tabindex="0"><code>@misc{tang2026jupiter,
+  title  = {Judging the Thinking Pattern Enables
+            Self-Distillation on Hard Reasoning Tasks},
+  author = {Tang, Jingwu and Guo, Xingzhi and Wu, Chen Henry
+            and Wu, Zhiwei Steven and Fang, Fei and Kim, Joo-Kyung},
+  year   = {2026},
+  month  = dec,
+  eprint = {2612.35406},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url    = {https://arxiv.org/abs/2612.35406}
+}</code></pre>
+      <div class="end"><a href="results.csv" download="results.csv">Download results (CSV)</a><a href="#top">Back to top ↑</a></div>
+    </footer>
+  </main>
+  <dialog id="enlarged" aria-label="Enlarged figure">
+    <div class="tools"><button type="button" id="zoom">Zoom in</button><button type="button" id="close" autofocus>Close ×</button></div>
+    <div class="picture"></div>
+  </dialog>

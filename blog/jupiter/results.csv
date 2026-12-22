@@ -1,0 +1,73 @@
+experiment,method,evaluation,pass_at_1_percent,k,pass_at_k_percent
+math,Base,Hard math,0.3,16,4.3
+math,Base,AIME 2025,46.9,16,78.0
+math,Base,AIME 2026,52.8,16,77.8
+math,Base,HMMT Nov 2025,44.3,16,70.7
+math,Base,AIME & HMMT,48.0,16,75.5
+math,"GRPO, 100 steps",Hard math,3.1,16,17.4
+math,"GRPO, 100 steps",AIME 2025,50.3,16,81.0
+math,"GRPO, 100 steps",AIME 2026,58.6,16,79.9
+math,"GRPO, 100 steps",HMMT Nov 2025,45.2,16,70.4
+math,"GRPO, 100 steps",AIME & HMMT,51.4,16,77.1
+math,"GRPO, 200 steps",Hard math,6.5,16,23.0
+math,"GRPO, 200 steps",AIME 2025,44.3,16,75.7
+math,"GRPO, 200 steps",AIME 2026,59.7,16,82.2
+math,"GRPO, 200 steps",HMMT Nov 2025,43.2,16,68.8
+math,"GRPO, 200 steps",AIME & HMMT,49.1,16,75.5
+math,On-policy SD,Hard math,7.7,16,21.5
+math,On-policy SD,AIME 2025,27.5,16,47.5
+math,On-policy SD,AIME 2026,26.3,16,55.0
+math,On-policy SD,HMMT Nov 2025,19.2,16,46.3
+math,On-policy SD,AIME & HMMT,24.3,16,49.6
+math,SFT on references,Hard math,3.6,16,21.0
+math,SFT on references,AIME 2025,2.2,16,16.6
+math,SFT on references,AIME 2026,1.5,16,14.9
+math,SFT on references,HMMT Nov 2025,1.5,16,11.1
+math,SFT on references,AIME & HMMT,1.7,16,14.2
+math,Pedagogical RL + SFT,Hard math,2.6,16,10.1
+math,Pedagogical RL + SFT,AIME 2025,29.6,16,60.4
+math,Pedagogical RL + SFT,AIME 2026,29.4,16,65.1
+math,Pedagogical RL + SFT,HMMT Nov 2025,17.8,16,29.8
+math,Pedagogical RL + SFT,AIME & HMMT,25.6,16,51.8
+math,Jupiter + on-policy SD,Hard math,7.8,16,34.8
+math,Jupiter + on-policy SD,AIME 2025,53.3,16,79.5
+math,Jupiter + on-policy SD,AIME 2026,58.5,16,81.0
+math,Jupiter + on-policy SD,HMMT Nov 2025,44.9,16,69.2
+math,Jupiter + on-policy SD,AIME & HMMT,52.3,16,76.6
+math,Jupiter + SFT,Hard math,10.0,16,43.1
+math,Jupiter + SFT,AIME 2025,53.2,16,81.6
+math,Jupiter + SFT,AIME 2026,59.7,16,83.4
+math,Jupiter + SFT,HMMT Nov 2025,45.9,16,73.9
+math,Jupiter + SFT,AIME & HMMT,53.0,16,79.7
+math,Jupiter + SFT → OPD,Hard math,7.2,16,37.2
+math,Jupiter + SFT → OPD,AIME 2025,49.6,16,81.5
+math,Jupiter + SFT → OPD,AIME 2026,62.0,16,86.8
+math,Jupiter + SFT → OPD,HMMT Nov 2025,46.0,16,70.7
+math,Jupiter + SFT → OPD,AIME & HMMT,52.5,16,79.7
+code,Base,Codeforces,0.8,8,5.5
+code,Base,LiveCodeBench,33.6,8,43.0
+code,GRPO,Codeforces,11.0,8,31.2
+code,GRPO,LiveCodeBench,37.0,8,49.3
+code,On-policy SD,Codeforces,5.1,8,16.3
+code,On-policy SD,LiveCodeBench,23.9,8,38.6
+code,SFT on references,Codeforces,0.4,8,3.0
+code,SFT on references,LiveCodeBench,12.7,8,22.5
+code,Pedagogical RL + SFT,Codeforces,0.2,8,1.0
+code,Pedagogical RL + SFT,LiveCodeBench,11.1,8,16.9
+code,Jupiter + on-policy SD,Codeforces,13.5,8,32.0
+code,Jupiter + on-policy SD,LiveCodeBench,36.7,8,52.3
+code,Jupiter + SFT,Codeforces,13.3,8,33.8
+code,Jupiter + SFT,LiveCodeBench,36.9,8,51.8
+code,Jupiter + SFT → OPD,Codeforces,15.0,8,34.4
+code,Jupiter + SFT → OPD,LiveCodeBench,38.8,8,54.6
+transfer,Base,Math → Code,0.8,8,5.5
+transfer,Base,Code → Math,0.3,16,4.3
+transfer,"GRPO, math start",Math → Code,1.7,8,9.1
+transfer,GRPO,Math → Code,3.2,8,11.0
+transfer,GRPO,Code → Math,1.6,16,15.1
+transfer,Jupiter + on-policy SD,Math → Code,13.4,8,32.7
+transfer,Jupiter + on-policy SD,Code → Math,0.8,16,10.2
+transfer,Jupiter + SFT,Math → Code,10.6,8,30.1
+transfer,Jupiter + SFT,Code → Math,1.0,16,13.6
+transfer,Jupiter + SFT → OPD,Math → Code,13.6,8,31.2
+transfer,Jupiter + SFT → OPD,Code → Math,2.4,16,19.6

@@ -1,0 +1,287 @@
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("assets/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --ink: #202127;
+  --gray: #535960;
+  --soft: #f6f6f8;
+  --rule: #dcdfe4;
+  --blue: #1665a5;
+  --warm: #b5313d;
+  --cool: #237ab1;
+  --measure: 698px;
+  --gap: clamp(18px, 4vw, 32px);
+  color-scheme: light;
+  font: 100%/1.56 "Avenir Next", "Nunito Sans", Avenir, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 28px;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+html, body { margin: 0; color: var(--ink); background: white }
+body { font-size: 17.5px; line-height: 1.62; -webkit-font-smoothing: antialiased }
+main { width: min(var(--measure), 100% - var(--gap)*2); margin-inline: auto; padding: 60px 0 70px }
+h1,h2,h3,p,ol,figure,pre,blockquote { margin: 0 }
+h1,h2,h3 { text-wrap: balance; line-height: 1.25; letter-spacing: -.021em }
+h2 { font-size: 1.5rem; font-weight: 750; margin-bottom: 14px }
+h3 { font-size: 1.23rem; margin: 30px 0 10px; font-weight: 710 }
+h2 + h3 { margin-top: 20px }
+strong, b { font-weight: 730 }
+section,footer { margin-top: 52px }
+p { margin: 0 0 15px; text-wrap: pretty }
+a, summary { color: var(--blue); text-decoration: none; text-underline-offset: .18em }
+a:hover, summary:hover { text-decoration: underline; text-decoration-thickness: 1px }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px }
+button,select { font: inherit; cursor: pointer; color: inherit; background: white }
+button { border: 1px solid var(--rule); border-radius: 5px; padding: 5px 10px; line-height: 1.45 }
+button:hover,select:hover { border-color: var(--blue); color: var(--blue) }
+[hidden] { display: none !important }
+.skip { position: absolute; top: 10px; left: 12px; transform: translateY(-200%); background: white }
+.skip:focus { transform: none }
+::selection { background: #cee6fa }
+.mast { text-align: center; margin-bottom: 39px }
+.mast p { margin-bottom: 0 }
+.mast h1 { font-size: clamp(27px, 4vw, 33px); font-weight: 760; line-height: 1.21; margin: 0 0 18px; letter-spacing: -.028em }
+.mast h1 span { display: block }
+.mast h1 b,.mast h1 em { font-style: normal; font-weight: inherit }
+.mast h1 b { color: var(--warm) }
+.mast h1 em { color: var(--cool) }
+.byline { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 2px; font-size: 1.05rem; font-weight: 500; line-height: 1.55; max-width: 535px; margin-inline: auto }
+.byline span, .affiliations span { white-space: nowrap }
+.byline a { color: var(--ink); border-bottom: 1px dotted #85888c; line-height: 1.28 }
+.byline a:hover { color: var(--blue); border-bottom-style: solid; text-decoration: none }
+.byline span:not(:last-child)::after, .mast nav a:not(:last-child)::after { content: "·"; padding: 0 .55em; color: #83878c; display:inline-block; font-weight: 550 }
+.byline span:nth-child(3)::after { content: none }
+.byline sup,.affiliations sup { font-size: .65em; line-height: 0; color: var(--gray); margin: 0 2px }
+.affiliations { display: flex; justify-content: center; gap: 1em; font-size: .97rem; color: var(--gray); margin-top: 8px }
+.date { font-size: .96rem; color: #6b7079; margin-top: 3px }
+.mast nav { display: flex; align-items: baseline; justify-content: center; margin: 14px 0 0; font-size: 1.06rem; font-weight: 570 }
+.mast nav a { padding: 0 1px }
+@media screen { .arxiv span { display:none } }
+figure { margin: 26px 0 }
+figure img { display: block; width: 100%; height: auto }
+figcaption { font-size: .966rem; line-height: 1.5; color: var(--gray); text-wrap: pretty }
+figcaption strong { color: var(--ink) }
+.teaser { width: min(932px, 100vw - 2*var(--gap)); margin-left: 50%; transform: translateX(-50%); margin-bottom: 15px }
+.full-figure { display: block; cursor: zoom-in; overflow: hidden }
+.full-figure img { aspect-ratio: 481.418/145.678 }
+.overview { margin: 0 0 28px }
+.overview figcaption { border-bottom: 1px solid var(--rule); padding-bottom: 23px }
+.questions { margin-top: 24px; padding: 17px 21px 18px; border-left: 3px solid #32333a; border-radius: 0 6px 6px 0; background: var(--soft) }
+.questions p { display: grid; grid-template-columns: max-content auto; gap: 13px; line-height: 1.48; font-weight: 560; margin: 0 }
+.questions p + p { margin-top: 13px }
+.questions strong { white-space: nowrap; font-weight: 810 }
+.intro > p:first-child strong { white-space: nowrap }
+.scores tbody th { text-wrap: balance }
+.questions a { font-weight: 760; color: var(--warm) }
+.questions p + p a { color: var(--blue) }
+.paired { display: grid; grid-template-columns: 53% 1fr; align-items: center; gap: 30px }
+.paired figcaption { font-size: 1rem }
+.example { margin: 24px 0 0; background:#faf7f3; border:1px solid #e6dcd1; border-radius:5px; overflow:hidden; font-size:1.03rem; line-height:1.42 }
+.example p { margin: 0 }
+.problem, .teacher { padding:13px 20px }
+.problem { background:#fffcf9; border-bottom:1px solid #e6dcd1 }
+.problem strong { margin-right:.5em }
+.problem p + p { margin-top:6px }
+.equation { display:inline-flex; gap: 2px; justify-content:center; align-items:center; vertical-align:middle; font: 1.18rem/1.05 "Times New Roman",serif; margin-left:.25em }
+.frac { display: flex; flex-direction: column; align-items: stretch; text-align:center; font-size: .91em }
+.frac span:first-child { border-bottom: 1px solid; padding: 0 3px 3px }
+.frac span + span { padding-top: 3px }
+.bracket { font-size: 2.12em; line-height:.8; font-family: "Times New Roman",serif; transform: scaleX(.72) scaleY(1.12) }
+.speaker { display:flex; align-items:baseline; justify-content:space-between; gap:.4em; flex-wrap:wrap }
+.speaker span { color:var(--gray); font-size:.9em; white-space:nowrap }
+.example blockquote { margin-top:7px; padding-left:14px; border-left:2px solid #b98866; font:1.12rem/1.39 Georgia,"Times New Roman",serif }
+.final-answer { white-space:nowrap }
+mark { color: #9e2b25; background: transparent }
+.boxed { padding: 0 4px; border: 1px solid; white-space: nowrap; font-variant-numeric: lining-nums }
+.solution { margin:9px 0 19px; font-size:1rem }
+summary { width: fit-content; font-size: 1rem; font-weight: 610; cursor: pointer }
+details[open] summary { margin-bottom: 8px }
+.jupiter-name b { color: var(--warm) }
+.checks { margin: 14px 0 18px; padding-left: 1.45em }
+.checks li { padding-left: .22em; margin-bottom: .25em }
+.checks li::marker { color: var(--gray); font-size: .95em; font-weight: 650 }
+.reward { display: flex; align-items: center; justify-content: space-evenly; padding: 17px 0; margin: 24px auto 30px; border-block: 1px solid var(--rule); text-align: center }
+.reward span { width: 25% }
+.reward i { display: block; font: italic 1.8rem/1.2 Georgia,serif }
+.reward span:last-child i { color: var(--warm) }
+.reward small { font-size: .93rem; color: var(--gray); display: block; line-height: 1.4; margin: 1px 0 0 }
+.reward b { font-weight: 450; font-size: 1.4rem; color: #666; margin-top: -20px }
+.criterion { white-space: nowrap }
+.scores { margin: 22px 0 34px; font-variant-numeric: tabular-nums }
+.switcher { display: flex; align-items:center; flex-wrap:wrap; justify-content: flex-end; column-gap: .5em; margin-bottom: 12px; color: var(--gray); font-size: .92rem }
+select { padding: 5px 6px; border: 1px solid #ced4db; border-radius: 5px; font-weight: 610; color: var(--blue) }
+table { font-size: 1rem; line-height: 1.35; border-collapse: collapse; width: 100%; table-layout: fixed }
+col:first-child:only-child { width: 40% }
+th, td { text-align: right; padding: 7px 8px; font-weight: 460 }
+thead th { font-size: .89rem; font-weight: 680; text-align: right; color: var(--gray) }
+thead th.task { text-align: center; color: var(--ink); font-size: .98rem }
+thead tr:first-child th { padding-top: 8px }
+thead th[rowspan], tbody th { text-align: left; padding-left: 0 }
+thead th[rowspan] { vertical-align: bottom }
+thead .split th[colspan] { text-align: center; font-weight: 780; font-size: 1rem; padding-block: 10px 2px; color: var(--blue); text-wrap: balance }
+thead .split th:last-child { color: var(--warm) }
+thead .split + tr .task { font-weight: 620; font-size: .92rem; padding-block: 1px 6px }
+thead th[colspan] + th[colspan], tbody td:nth-of-type(3), thead tr:last-child th:nth-child(3) { border-left: 1px solid var(--rule) }
+thead { border-block: 1px solid #686d75 }
+thead tr:last-child th { padding-top: 1px }
+tbody { border-bottom:1px solid #9da3ab }
+tbody .group { border-top:1px solid var(--rule) }
+tbody .group th,tbody .group td { padding-top:12px }
+td strong { font-weight: 790; color: #992b27 }
+caption { caption-side: bottom; text-align: left; margin: 9px 0 0; font-size: .91rem; line-height: 1.5; color: var(--gray); text-wrap:pretty }
+footer { border-top: 1px solid var(--rule); padding-top: 20px; font-size: .94rem }
+.citation-row,.tools,.end { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+.citation-row h2 { font-size: .9rem; letter-spacing:.07em; text-transform: uppercase; color: var(--gray); margin: 0 auto 0 0 }
+.copy,.tools button { color: var(--blue); font-size: .9rem }
+pre { margin: 12px 0 18px; padding: 16px 18px; border-radius: 5px; background: var(--soft); overflow:auto; font: .86rem/1.6 ui-monospace,Consolas,monospace }
+code { font: inherit }
+.end { justify-content: space-between }
+dialog { padding: 0; border: none; max-width: min(96vw, 1600px); width: 96vw; max-height: 96dvh; border-radius: 7px; color: var(--ink) }
+dialog::backdrop { background: rgb(19 24 30 / .65) }
+.tools { justify-content: flex-end; padding: 12px }
+.picture { max-height: calc(96dvh - 60px); padding: 0 16px 18px; overflow:auto }
+.picture img { display:block; width: 100%; height: auto; max-width: none; cursor:zoom-in }
+.picture.large img { width:max(1640px,145%); cursor:zoom-out }
+body:has(dialog[open]) { overflow: hidden }
+@media(max-width: 810px) {
+  .mast h1 { font-size:clamp(25px, 4.52vw, 32px) }
+  .teaser { width:100% }
+  .teaser.enhanced { max-width: 415px }
+  .teaser.enhanced .full-figure { display:grid; align-content:center; aspect-ratio: 1 / 1.012; grid-template-columns:100% }
+  .teaser.enhanced .full-figure img { width:var(--panel-width); transform: translateX(var(--panel-offset)) }
+  .panel-nav { display:flex; justify-content: space-evenly; border-bottom:1px solid var(--rule); margin: 0 auto 10px; gap:2px }
+  .panel-nav button { border: none; border-radius: 0; font-size: .92rem; padding: 10px 4px; color: var(--gray); background:none; border-bottom:2px solid transparent }
+  .panel-nav button[aria-pressed="true"] { color:var(--blue); border-color:var(--blue); font-weight:700 }
+}
+@media(min-width:811px) { .panel-nav { display:none } }
+@media(max-width: 630px) {
+  body { font-size: 16.7px; line-height: 1.56 }
+  main { padding: 34px 0 42px }
+  .mast { margin-bottom: 25px }
+  .mast h1 { font-size:clamp(22px,5.8vw,27px); line-height:1.2; margin-bottom: 16px }
+  .mast h1 span { display: inline }
+  .byline { display:grid; grid-template-columns: auto auto; justify-content:center; column-gap:16px; row-gap:4px; font-size: .965rem }
+  .byline span::after { display:none!important }
+  .affiliations { margin-top:12px; font-size: .86rem; gap: .55em }
+  .date { font-size:.89rem }
+  .mast nav { margin-top:9px; font-size:1rem }
+  .teaser { margin-bottom: 12px }
+  .overview { margin-bottom:20px }
+  .overview figcaption { padding-bottom: 18px }
+  figcaption,.paired figcaption { font-size: .925rem }
+  h2 { font-size:1.35rem }
+  h3 { font-size:1.12rem }
+  section,footer { margin-top:39px }
+  .questions { padding: 13px 14px }
+  .questions p { gap:10px; font-size: 1rem }
+  .paired { grid-template-columns:100%; gap:12px; margin:22px 0 18px }
+  .plot { max-width: 362px; margin-inline:auto }
+  .example { font-size:.965rem }
+  .problem, .teacher { padding:12px 14px }
+  .speaker { gap:0 .35em }
+  .example blockquote { font-size:1.03rem; padding-left: 11px }
+  .reward span { width: 29% }
+  .reward small { font-size:.79rem; min-height:2.8em; display:grid; place-items:center }
+  .reward b { margin-top:-34px }
+  .switcher { font-size:.835rem; justify-content:start }
+  .scores { margin-top:18px }
+  col:first-child:only-child { width:35% }
+  table { font-size: .875rem }
+  thead th.task { font-size:.79rem; line-height:1.15 }
+  thead .split th[colspan] { font-size:.825rem; padding-block: 8px 4px; letter-spacing:-.018em }
+  thead .split + tr .task { font-size:.78rem }
+  thead th { font-size:.74rem; letter-spacing:-.03em; line-height:1.2 }
+  th,td { padding: 6px 3px }
+  thead th:not([rowspan]),td { text-align:center }
+  tbody th { font-size:.83rem }
+  caption { font-size:.835rem }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.78rem; padding:13px }
+  .citation-row,.end { gap:8px; font-size:.84rem }
+  .citation-row h2 { font-size: .8rem }
+  .copy { padding: 5px; font-size: .83rem }
+  .picture { padding:0 8px 10px }
+  .picture.large img { width: max(1120px,300%) }
+}
+@media screen and (max-width:684px) {
+  .equation { display:flex; margin:10px auto; font-size:1.22rem; gap:1px }
+}
+@media(max-width:374px) {
+  :root { --gap: 13px }
+  .byline { font-size:.86rem; column-gap:9px }
+  .affiliations { font-size:.79rem }
+  .panel-nav button { font-size:.83rem }
+  .switcher { font-size: .76rem }
+  th,td { padding-inline:1px }
+  thead th { font-size: .69rem }
+  thead th.task { font-size:.73rem; overflow-wrap:anywhere }
+  thead .split th[colspan] { font-size:.77rem }
+  thead .split + tr .task { font-size:.725rem }
+  tbody th { font-size:.785rem }
+  .reward small { font-size:.73rem }
+}
+@media(prefers-reduced-motion:reduce) { :root { scroll-behavior:auto } }
+@page { size: A4; margin: 18mm 17mm }
+@media print {
+  :root { --measure:100%; --gap:0px }
+  body { font-size:11pt; line-height:1.45 }
+  .mast nav a:not(.arxiv), .panel-nav, .switcher,.copy, .end, .citation-row a, dialog, .skip { display:none!important }
+  .mast .date, .mast nav { display:inline; font-size:10pt }
+  .mast nav::before { content:"·"; margin:0 .3em }
+  .mast nav a.arxiv::after { content:none }
+  main { padding:0; width:100% }
+  .mast h1 { font-size:19pt }
+  .mast { margin-bottom:22px }
+  .mast h1 { margin-bottom:12px }
+  .overview { margin-bottom:15px }
+  .overview figcaption { padding-bottom:12px }
+  .intro > p { margin-bottom:11px }
+  .questions { margin-top:13px; padding:12px 15px }
+  .questions p { font-size:11pt; line-height:1.38 }
+  .questions p + p { margin-top:8px }
+  .teaser.enhanced { max-width:none; width:100% }
+  .teaser.enhanced .full-figure { display:block; aspect-ratio:auto }
+  .teaser.enhanced .full-figure img { width:100%; transform:none }
+  .paired { display:grid; grid-template-columns:48% 1fr }
+  section,footer { margin-top:24px }
+  h2,h3 { break-after:avoid }
+  .example,figure,table,.scores,.reward,.questions,footer { break-inside:avoid }
+  a { color: inherit }
+  table { font-size:10pt }
+  thead .split th[colspan] { font-size:11pt }
+  thead .split + tr .task { font-size:10pt }
+  th,td { padding:4px }
+  .equation, .paired, .scores { break-inside:avoid }
+  .teaser { transform:none; margin-left:0; width:100%; margin-bottom:8px }
+  .panel-nav { display:none!important }
+  summary { color:inherit }
+  /* Keep each diagnostic and its figure together, then start a page with the worked example. */
+  #failure, #results, #code { break-before:page; margin-top:0 }
+  #failure .paired { margin:16px 0 }
+  #failure h3 { margin-top:18px }
+  #failure p { margin-bottom:11px }
+  #failure .example, #failure .solution + p, #jupiter, #code ~ p { font-size:10.5pt; line-height:1.34 }
+  #failure .example { break-before:page; margin:0 0 12px }
+  #failure .example p { margin-bottom:0 }
+  .problem, .teacher { padding:10px 16px }
+  .solution { display:none }
+  #failure .example blockquote { font-size:11pt; line-height:1.4 }
+  #jupiter { margin-top:16px; break-inside:avoid }
+  #jupiter h2, #jupiter p { margin-bottom:10px }
+  #jupiter .checks { margin:7px 0 10px }
+  #jupiter .checks li { margin-bottom:0 }
+  .reward { margin:12px auto; padding:9px 0 }
+  #students { margin-top:16px }
+  #transfer { margin-top:20px }
+  #code ~ p { margin-bottom:10px }
+  #code ~ .scores :is(th,td) { padding-block:3px }
+  #code ~ .scores caption { font-size:10pt; line-height:1.25; margin-top:6px }
+  #code ~ .scores { margin:10px 0 12px }
+  #comparison { break-before:page; margin-top:0 }
+  #comparison ~ p { font-size:11pt; line-height:1.45; margin-bottom:15px }
+  #takeaways { break-inside:avoid }
+}

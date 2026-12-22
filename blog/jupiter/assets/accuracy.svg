@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="362" height="234" viewBox="0 0 362 234" aria-labelledby="title desc">
+<title id="title">Change in pass@1 (percentage points)</title><desc id="desc">After 100 steps, pass@1 rose by 4.59 points on hard math and fell by 27.08 on AIME and HMMT.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#555860">
+<text x="3" y="16" text-anchor="start" fill="#24262c" font-size="14.5" font-weight="600">Change in pass@1 (percentage points)</text>
+<path d="M39 190h298" stroke="#e2e4e8"/>
+<text x="31" y="194" text-anchor="end" fill="#555860" font-size="13" font-weight="400">−30</text>
+<path d="M39 153h298" stroke="#e2e4e8"/>
+<text x="31" y="157" text-anchor="end" fill="#555860" font-size="13" font-weight="400">−20</text>
+<path d="M39 116h298" stroke="#e2e4e8"/>
+<text x="31" y="120" text-anchor="end" fill="#555860" font-size="13" font-weight="400">−10</text>
+<path d="M39 79h298" stroke="#a5a8ae"/>
+<text x="31" y="83" text-anchor="end" fill="#555860" font-size="13" font-weight="400">0</text>
+<path d="M39 42h298" stroke="#e2e4e8"/>
+<text x="31" y="46" text-anchor="end" fill="#555860" font-size="13" font-weight="400">+10</text>
+<text x="39" y="208" text-anchor="middle" fill="#555860" font-size="13" font-weight="400">0</text>
+<text x="98.6" y="208" text-anchor="middle" fill="#555860" font-size="13" font-weight="400">20</text>
+<text x="158.2" y="208" text-anchor="middle" fill="#555860" font-size="13" font-weight="400">40</text>
+<text x="217.8" y="208" text-anchor="middle" fill="#555860" font-size="13" font-weight="400">60</text>
+<text x="277.4" y="208" text-anchor="middle" fill="#555860" font-size="13" font-weight="400">80</text>
+<text x="337" y="208" text-anchor="middle" fill="#555860" font-size="13" font-weight="400">100</text>
+<text x="188" y="230" text-anchor="middle" fill="#272930" font-size="14" font-weight="400">On-policy SD steps</text>
+<polyline fill="none" stroke="#c65f2e" stroke-width="2.5" stroke-linejoin="round" points="39,79 98.6,77.372 158.2,75.744 217.8,66.494 277.4,61.647 337,62.017"/>
+<circle cx="39" cy="79" r="4" fill="#c65f2e" stroke="#fff" stroke-width="1"/>
+<circle cx="98.6" cy="77.372" r="4" fill="#c65f2e" stroke="#fff" stroke-width="1"/>
+<circle cx="158.2" cy="75.744" r="4" fill="#c65f2e" stroke="#fff" stroke-width="1"/>
+<circle cx="217.8" cy="66.494" r="4" fill="#c65f2e" stroke="#fff" stroke-width="1"/>
+<circle cx="277.4" cy="61.647" r="4" fill="#c65f2e" stroke="#fff" stroke-width="1"/>
+<circle cx="337" cy="62.017" r="4" fill="#c65f2e" stroke="#fff" stroke-width="1"/>
+<polyline fill="none" stroke="#a32d2c" stroke-width="2.5" stroke-linejoin="round" points="39,79 98.6,146.192 158.2,161.103 217.8,165.58 277.4,164.174 337,179.196"/>
+<rect x="35.4" y="75.4" width="7.2" height="7.2" fill="#a32d2c" stroke="#fff" stroke-width="1"/>
+<rect x="95" y="142.592" width="7.2" height="7.2" fill="#a32d2c" stroke="#fff" stroke-width="1"/>
+<rect x="154.6" y="157.503" width="7.2" height="7.2" fill="#a32d2c" stroke="#fff" stroke-width="1"/>
+<rect x="214.2" y="161.98" width="7.2" height="7.2" fill="#a32d2c" stroke="#fff" stroke-width="1"/>
+<rect x="273.8" y="160.574" width="7.2" height="7.2" fill="#a32d2c" stroke="#fff" stroke-width="1"/>
+<rect x="333.4" y="175.596" width="7.2" height="7.2" fill="#a32d2c" stroke="#fff" stroke-width="1"/>
+<text x="44" y="53" text-anchor="start" fill="#9c451a" font-size="14" font-weight="400">In distribution</text>
+<text x="119" y="126" text-anchor="start" fill="#9e2a29" font-size="14" font-weight="400">Out of distribution</text>
+</g></svg>

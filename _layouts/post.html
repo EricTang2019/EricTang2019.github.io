@@ -2,6 +2,9 @@
 layout: folio
 ---
 
+{% if page.project_head %}
+{{ content }}
+{% else %}
 {% assign show_page_views = false %}
 {% if site.page_views and page.page_views != false and page.published != false %}
   {% assign show_page_views = true %}
@@ -35,4 +38,5 @@ layout: folio
 
 {% if show_page_views %}
 <script defer src="{{ '/assets/js/page-views.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endif %}
 {% endif %}
