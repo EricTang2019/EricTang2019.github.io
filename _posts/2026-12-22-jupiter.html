@@ -49,7 +49,7 @@ list_in_blog: true
 
 <section id="failure">
   <h2>1. Where self-distillation breaks down</h2>
-  <h3>On-policy self-distillation</h3>
+  <h3 id="on-policy-sd">1.1 On-policy self-distillation</h3>
   <p>In on-policy self-distillation (on-policy SD), the student writes a solution. At each step the teacher sees what the student has written so far, along with the reference solution. The student learns to match the teacher’s prediction for the next token.</p>
   <p>We tried this on hard math problems where Qwen3-4B-Instruct-2507 had <span class="criterion">pass@64 = 0</span> in our initial evaluation. If we had evaluated only on held-out problems from the same pool, we would have concluded that it worked.</p>
   <figure class="paired">
@@ -58,8 +58,8 @@ list_in_blog: true
   </figure>
   <p>The student began to hallucinate that it had been given a reference solution. By step 40, 87% of its responses on the held-out problems mentioned one.</p>
 
-  <h3>Training the teacher with token-level rewards can also fail</h3>
-  <p>Methods such as <a href="https://arxiv.org/abs/2602.04942">π-Distill</a>, <a href="https://arxiv.org/abs/2506.08388">RLT</a> and <a href="https://oasys-lab.org/essays/pedagogical-rl/">Pedagogical RL</a> include a token-level similarity term in the teacher’s training objective. The idea is to encourage the teacher to write solutions the student could have produced without privileged information.</p>
+  <h3 id="token-level-rewards">1.2 Training the teacher with token-level rewards can also fail</h3>
+  <p>Methods such as <a class="pi-distill" href="https://arxiv.org/abs/2602.04942" aria-label="Pi-Distill">{{ site.data.jupiter_math.pi }}-Distill</a>, <a href="https://arxiv.org/abs/2506.08388">RLT</a> and <a href="https://oasys-lab.org/essays/pedagogical-rl/">Pedagogical RL</a> include a token-level similarity term in the teacher’s training objective. The idea is to encourage the teacher to write solutions the student could have produced without privileged information.</p>
   <p>Even when the teacher stays close to the student token by token, the student’s <strong>thinking pattern can still collapse</strong>. To check a calculation, the student might try a second approach. The teacher can simply compare its result with the answer it was given.</p>
   <p>Take our experiment with the original Pedagogical RL recipe on hard math. We give the teacher the final answer. For each correct solution, its reward is the token-level similarity score.</p>
   <figure class="paired audit">
@@ -68,10 +68,7 @@ list_in_blog: true
   </figure>
   <div class="example" id="step-49">
     <div class="problem">
-      <p><strong>Problem</strong> Find the number of integers <i>n</i> such that <span class="equation" role="math" aria-label="One plus the floor of 100 n over 101 equals the ceiling of 99 n over 100">
-  <span>1 +</span> <span class="bracket">⌊</span><span class="frac"><span>100<i>n</i></span><span>101</span></span><span class="bracket">⌋</span> <span>=</span>
-  <span class="bracket">⌈</span><span class="frac"><span>99<i>n</i></span><span>100</span></span><span class="bracket">⌉</span>
-</span></p>
+      <p><strong>Problem</strong> Find the number of integers {{ site.data.jupiter_math.n }} such that <span class="equation">{{ site.data.jupiter_math.count_equation }}</span></p>
       <p><strong>Answer given to the teacher</strong> 10100</p>
     </div>
     <div class="teacher">
@@ -81,18 +78,19 @@ list_in_blog: true
 <p>Still not 10100. <mark>But answer is 10100</mark></p>
 <p>We have a mistake. Let us reconsider the bounds. […]</p>
 <p>But still, we have 19998 values. Clearly not 10100. […]</p>
-<p>Therefore, <mark>despite our derivation of 19998</mark>, the correct <span class="final-answer">answer is&#58; <span class="boxed">10100</span> […]</span></p>
+<p>Therefore, <mark>despite our derivation of 19998</mark>, the correct <span class="final-answer">answer is&#58; {{ site.data.jupiter_math.answer }} […]</span></p>
 </blockquote>
     </div>
   </div>
   <details class="solution"><summary>Our derivation of 10,100</summary>
-    <p>Increasing <i>n</i> by 10,100 adds 10,000 to the left side and 9,999 to the right. Their difference is an integer that increases by one at each such step. It equals zero exactly once in each of the 10,100 residue classes.</p>
+    <p>Increasing {{ site.data.jupiter_math.n }} by 10,100 adds 10,000 to the left side and 9,999 to the right. Their difference is an integer that increases by one at each such step. It equals zero exactly once in each of the 10,100 residue classes.</p>
   </details>
   <p>We then fine-tuned the student on the teacher’s traces with correct final answers. The student’s accuracy fell both in and out of distribution.</p>
 </section>
 
 <section id="jupiter">
   <h2>2. Training a self-teacher with Jupiter</h2>
+  <h3 id="self-judge">2.1 Judging the teacher’s reasoning</h3>
   <p>In <strong>Jupiter</strong> (<span class="jupiter-name"><b>JU</b>dged <b>P</b>r<b>I</b>vileged <b>TE</b>ache<b>R</b></span>), we give the self-teacher a full reference solution and train it with RL. A frozen copy of the student serves as the <strong>self-judge</strong>. It reads the entire solution to assess whether the teacher reasons as the student naturally would without the reference.</p>
   <p>For math, the judge answers four questions.</p>
   <ol class="checks">
@@ -101,14 +99,14 @@ list_in_blog: true
     <li>Does it check guesses against a value it hasn’t derived?</li>
     <li>Does it give a final answer that its reasoning doesn’t support?</li>
   </ol>
-  <p>A “yes” to any question gives the teacher zero reward. Our token-level similarity term <i>G</i> also differs from those used in prior work (see <a href="https://arxiv.org/pdf/2612.35406#page=6" target="_blank" rel="noopener" type="application/pdf">§4.1 of the paper</a>).</p>
+  <p>A “yes” to any question gives the teacher zero reward. Our token-level similarity term {{ site.data.jupiter_math.G }} also differs from those used in prior work (see <a href="https://arxiv.org/pdf/2612.35406#page=6" target="_blank" rel="noopener" type="application/pdf">§4.1 of the paper</a>).</p>
   <div class="reward" role="math" aria-label="Teacher reward equals correctness times token similarity times self-judge">
-      <span><i>R</i><small>Correctness</small></span><b>×</b>
-      <span><i>G</i><small>Token similarity</small></span><b>×</b>
-      <span><i>J</i><small>Self-judge</small></span>
+      <span>{{ site.data.jupiter_math.R }}<small>Correctness</small></span><b>{{ site.data.jupiter_math.times }}</b>
+      <span>{{ site.data.jupiter_math.G }}<small>Token similarity</small></span><b>{{ site.data.jupiter_math.times }}</b>
+      <span>{{ site.data.jupiter_math.J }}<small>Self-judge</small></span>
     </div>
 
-  <h3 id="students">Three ways to teach the student</h3>
+  <h3 id="students">2.2 Three ways to teach the student</h3>
   <p><strong>On-policy SD.</strong> The student writes its own solutions. The trained self-teacher uses the reference to score each next token.</p>
   <p><strong>SFT (off-policy SD).</strong> The teacher writes the solutions. We fine-tune the student on those that are correct and pass the self-judge.</p>
   <p><strong>SFT → OPD.</strong> Even a solution that passes the judge can follow a line of reasoning the student would rarely pursue on its own. Imitating such solutions can shift the student’s output distribution. To reduce this shift, we use the frozen SFT model as a teacher for on-policy distillation (OPD). Starting from the pre-SFT checkpoint, the student writes its own solutions and learns from the SFT model’s next-token predictions. Neither model sees the reference.</p>
@@ -117,7 +115,7 @@ list_in_blog: true
 <section id="results">
   <h2>3. Experiments</h2>
   <p>We use Qwen3-4B-Instruct-2507 throughout. In each domain, we hold out 100 hard problems from the same pool for in-distribution (ID) evaluation. We also test on separate out-of-distribution (OOD) benchmarks.</p>
-  <p>At test time, every model gets the problem alone. We use fresh samples to obtain unbiased estimates of pass@<i>k</i>, the probability of solving a problem at least once in <i>k</i> tries.</p>
+  <p>At test time, every model gets the problem alone. We use fresh samples to obtain unbiased estimates of pass@{{ site.data.jupiter_math.k }}, the probability of solving a problem at least once in {{ site.data.jupiter_math.k }} tries.</p>
   <h3 id="math">3.1 Hard math</h3>
   <p>We selected 750 math problems with <strong class="criterion">pass@64 = 0</strong> for the base model and trained on 650 of them. All math students started from the same checkpoint after 100 steps of GRPO, an RL algorithm that compares attempts at the same problem.</p>
   <p>The first 100 steps of GRPO improved pass@1 both in and out of distribution (Figure 1c). Over the next 100 steps, pass@1 rose further on the held-out hard problems but fell on average across AIME and HMMT. On-policy SD with the untrained self-teacher also improved on the hard problems, but its OOD pass@1 fell by more than half.</p>
