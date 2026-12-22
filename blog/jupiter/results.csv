@@ -24,11 +24,11 @@ math,SFT on references,AIME 2025,2.2,16,16.6
 math,SFT on references,AIME 2026,1.5,16,14.9
 math,SFT on references,HMMT Nov 2025,1.5,16,11.1
 math,SFT on references,AIME & HMMT,1.7,16,14.2
-math,Pedagogical RL + SFT,Hard math,2.6,16,10.1
-math,Pedagogical RL + SFT,AIME 2025,29.6,16,60.4
-math,Pedagogical RL + SFT,AIME 2026,29.4,16,65.1
-math,Pedagogical RL + SFT,HMMT Nov 2025,17.8,16,29.8
-math,Pedagogical RL + SFT,AIME & HMMT,25.6,16,51.8
+math,Pedagogical RL + gated SFT,Hard math,2.6,16,10.1
+math,Pedagogical RL + gated SFT,AIME 2025,29.6,16,60.4
+math,Pedagogical RL + gated SFT,AIME 2026,29.4,16,65.1
+math,Pedagogical RL + gated SFT,HMMT Nov 2025,17.8,16,29.8
+math,Pedagogical RL + gated SFT,AIME & HMMT,25.6,16,51.8
 math,Jupiter + on-policy SD,Hard math,7.8,16,34.8
 math,Jupiter + on-policy SD,AIME 2025,53.3,16,79.5
 math,Jupiter + on-policy SD,AIME 2026,58.5,16,81.0
@@ -52,8 +52,8 @@ code,On-policy SD,Codeforces,5.1,8,16.3
 code,On-policy SD,LiveCodeBench,23.9,8,38.6
 code,SFT on references,Codeforces,0.4,8,3.0
 code,SFT on references,LiveCodeBench,12.7,8,22.5
-code,Pedagogical RL + SFT,Codeforces,0.2,8,1.0
-code,Pedagogical RL + SFT,LiveCodeBench,11.1,8,16.9
+code,Pedagogical RL + gated SFT,Codeforces,0.2,8,1.0
+code,Pedagogical RL + gated SFT,LiveCodeBench,11.1,8,16.9
 code,Jupiter + on-policy SD,Codeforces,13.5,8,32.0
 code,Jupiter + on-policy SD,LiveCodeBench,36.7,8,52.3
 code,Jupiter + SFT,Codeforces,13.3,8,33.8
